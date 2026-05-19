@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>传统历法 · 干支与节气</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #8b4513;
+      --bg: #f5f0e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: #333;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      background: #fff;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+    nav button {
+      border: none;
+      background: #eee;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    nav button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+    }
+    section { display: none; }
+    section.active { display: block; }
+    .card {
+      background: #faf7f2;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>传统干支历法演示</h1>
+  <p>仅作文化与历法学习用途</p>
+</header>
+
+<nav>
+  <button class="active" data-page="home">首页</button>
+  <button data-page="ganzhi">干支计算</button>
+  <button data-page="solar">二十四节气</button>
+</nav>
+
+<main>
+  <section id="home" class="active">
+    <h2>项目说明</h2>
+    <div class="card">
+      <p>本页面用于展示中国传统历法中的：</p>
+      <ul>
+        <li>天干地支纪年</li>
+        <li>节气时间规律</li>
+        <li>历史文化常识</li>
+      </ul>
+      <p><strong>不包含任何命运预测、算命、改运内容。</strong></p>
+    </div>
+  </section>
+
+  <section id="ganzhi">
+    <h2>当年干支演示</h2>
+    <div class="card" id="gzResult"></div>
+  </section>
+
+  <section id="solar">
+    <h2>二十四节气</h2>
+    <div class="card" id="solarTerms"></div>
+  </section>
+</main>
+
+<footer>
+  © 2026 传统文化科普演示 · 仅用于学习与认知训练
+</footer>
+
+<script>
+  const heavenlyStems = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+  const earthlyBranches = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+
+  function getGanzhi(year) {
+    return heavenlyStems[(year - 4) % 10] + earthlyBranches[(year - 4) % 12];
+  }
+
+  document.getElementById("gzResult").innerHTML = `
+    <p>当前年份：${new Date().getFullYear()}</p>
+    <p>对应干支：${getGanzhi(new Date().getFullYear())}</p>
+    <p style="color:#666;font-size:14px;">
+      注：此为简化演示，仅用于理解干支循环规则。
+    </p>
+  `;
+
+  const terms = [
+    "立春","雨水","惊蛰","春分","清明","谷雨",
+    "立夏","小满","芒种","夏至","小暑","大暑",
+    "立秋","处暑","白露","秋分","寒露","霜降",
+    "立冬","小雪","大雪","冬至","小寒","大寒"
+  ];
+
+  document.getElementById("solarTerms").innerHTML =
+    terms.map(t => `<span style="display:inline-block;padding:6px 10px;border:1px solid #ccc;border-radius:6px;margin:4px;">${t}</span>`).join("");
+
+  // 页面切换
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("main section").forEach(s => s.classList.remove("active"));
+      document.getElementById(btn.dataset.page).classList.add("active");
+    };
+  });
+</script>
+
+</body>
+</html>
